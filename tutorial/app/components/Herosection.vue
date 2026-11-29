@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { downloadSoftware, trackInstallClick } = useSoftwareDownloads();
 const { platform, isInstalled, showIosHelp } = useInstallPrompt();
+const config = useRuntimeConfig();
 
 /* ================================================================
  * DOWNLOAD LINKS
@@ -9,8 +10,45 @@ const { platform, isInstalled, showIosHelp } = useInstallPrompt();
 const WINDOWS_LINK =
   "https://drive.google.com/file/d/1w8bfz7ICxqkZLgYQoCT6Li8YfVFn2oO4/view";
 
-const ANDROID_LINK =
+// Used only if the server has no release or can't be reached
+const ANDROID_FALLBACK_LINK =
   "https://drive.google.com/file/d/145jCsVssLBh-43M0zX9yLPa9AN0iWHM7/view?usp=drivesdk";
+
+/* ================================================================
+ * LATEST ANDROID RELEASE (from server)
+ * ================================================================ */
+
+interface LatestRelease {
+  apkUrl?: string;
+  versionName?: string;
+  versionCode?: number;
+  notes?: string;
+}
+
+// Adjust this base if your API prefix differs (e.g. use your useApiFetch base)
+const apiBase = (config.public as any).apiBase || "";
+
+const { data: latestRelease } = await useAsyncData<LatestRelease | null>(
+  "latest-android-release",
+  async () => {
+    try {
+      const res: any = await $fetch(`${apiBase}/api/app/latest`, {
+        query: { platform: "android" },
+      });
+      // Supports { apkUrl }, { release: { apkUrl } } or { data: { apkUrl } }
+      return res?.release ?? res?.data ?? res ?? null;
+    } catch {
+      return null;
+    }
+  },
+  { server: false, default: () => null },
+);
+
+const androidLink = computed(
+  () => latestRelease.value?.apkUrl || ANDROID_FALLBACK_LINK,
+);
+
+const androidVersion = computed(() => latestRelease.value?.versionName || "");
 
 /* ================================================================
  * STATISTICS
@@ -26,9 +64,9 @@ const stats = [
  * ACTIONS (one per device, every one is tracked)
  * ================================================================ */
 
-/** Android: records the click, then starts the download */
+/** Android: records the click, then starts the download of the latest APK */
 function downloadAndroid() {
-  void downloadSoftware("android", ANDROID_LINK);
+  void downloadSoftware("android", androidLink.value);
 }
 
 /** Windows: records the click, then starts the download */

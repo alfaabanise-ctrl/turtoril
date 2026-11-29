@@ -24,12 +24,7 @@ export const useNavItems = () => {
       roles: ["superadmin"],
     },
 
-    {
-      label: "Teachers",
-      icon: "i-heroicons-user-group",
-      to: "/super-admin/teachers",
-      roles: ["superadmin"],
-    },
+    
     {
       label: "Teachers",
       icon: "i-heroicons-user-group",
