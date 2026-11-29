@@ -12,7 +12,7 @@ const WINDOWS_LINK =
 
 // Used only if the server has no release or can't be reached
 const ANDROID_FALLBACK_LINK =
-  "https://drive.google.com/file/d/145jCsVssLBh-43M0zX9yLPa9AN0iWHM7/view?usp=drivesdk";
+  "https://github.com/alfaabanise-ctrl/examtips/releases/download/v1.0.0/examtips.apk";
 
 /* ================================================================
  * LATEST ANDROID RELEASE (from server)
