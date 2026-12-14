@@ -43,11 +43,7 @@ const navItems = [
     to: "/blog",
     icon: "lucide:book-open",
   },
-  {
-    label: "Login",
-    to: "/auth",
-    icon: "lucide:log-in",
-  },
+
   {
     label: "Contact",
     to: "/contact",
