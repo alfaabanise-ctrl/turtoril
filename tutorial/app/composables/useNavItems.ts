@@ -24,7 +24,7 @@ export const useNavItems = () => {
       roles: ["superadmin"],
     },
 
-    
+
     {
       label: "Teachers",
       icon: "i-heroicons-user-group",
@@ -32,18 +32,24 @@ export const useNavItems = () => {
       roles: ["superadmin"],
     },
 
-     {
+    {
       label: "App Releases",
       icon: "i-heroicons-user-group",
       to: "/super-admin/app-releases",
       roles: ["superadmin"],
     },
-    
+
 
     {
       label: "Students",
       icon: "i-heroicons-academic-cap",
       to: "/super-admin/students",
+      roles: ["superadmin"],
+    },
+    {
+      label: "Notifications",
+      icon: "i-heroicons-bell",
+      to: "/super-admin/notifications",
       roles: ["superadmin"],
     },
 
@@ -74,15 +80,15 @@ export const useNavItems = () => {
       to: "/super-admin/ledger",
       roles: ["superadmin"],
     },
-     {
+    {
       label: "Download",
-    
-     icon: "i-heroicons-arrow-down-tray",
+
+      icon: "i-heroicons-arrow-down-tray",
       to: "/super-admin/download",
       roles: ["superadmin"],
     },
 
-    
+
 
 
     /* ============================================================
@@ -103,7 +109,7 @@ export const useNavItems = () => {
       roles: ["admin"],
     },
 
-    
+
     {
       label: "Students",
       icon: "i-heroicons-academic-cap",
@@ -284,7 +290,7 @@ export const useNavItems = () => {
         matches.reduce(
           (longest, item) =>
             item.to.length >
-            longest.to.length
+              longest.to.length
               ? item
               : longest
         );
