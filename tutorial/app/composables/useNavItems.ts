@@ -73,13 +73,14 @@ export const useNavItems = () => {
       to: "/super-admin/wallets",
       roles: ["superadmin"],
     },
-
     {
-      label: "Ledger",
-      icon: "i-heroicons-document-text",
-      to: "/super-admin/ledger",
-      roles: ["superadmin"],
-    },
+  label: "Devices",
+  icon: "i-heroicons-device-phone-mobile",
+  to: "/super-admin/devices",
+  roles: ["superadmin"],
+},
+
+   
     {
       label: "Download",
 
