@@ -139,7 +139,7 @@ export default defineNuxtConfig({
 
       apiUrl:
         process.env.NUXT_PUBLIC_API_URL ||
-        "http://localhost:5000",
+        "www.api.examtips.abanise.com",
     },
   },
 
